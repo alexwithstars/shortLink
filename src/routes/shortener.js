@@ -25,13 +25,13 @@ export function createShortenerRouter () {
     res.status(200).json({})
   })
 
-  shortenerRouter.post('/', shortenerValidateBody, shortenerController.createLink)
   shortenerRouter.post('/*', shortenerValidateBody)
+  shortenerRouter.post('/', shortenerController.createLink)
 
-  shortenerRouter.patch(`${BASE_ROUTES.LINK}/:id`, shortenerPartialValidateBody, shortenerController.updateLink)
   shortenerRouter.patch('/*', shortenerPartialValidateBody)
+  shortenerRouter.patch('/:id', shortenerController.updateLink)
 
-  shortenerRouter.delete(`${BASE_ROUTES.LINK}/:id`, shortenerPartialValidateBody, shortenerController.deleteLink)
   shortenerRouter.delete('/*', shortenerPartialValidateBody)
+  shortenerRouter.delete('/:id', shortenerController.deleteLink)
   return shortenerRouter
 }
