@@ -4,11 +4,9 @@ import { AUTH_TOKEN, BASE_ROUTES } from '../utils/consts.js'
 import { shortenerPartialValidateBody, shortenerValidateBody } from '../middlewares/shortener.js'
 import { UNAUTHORIZED } from '../utils/reponse.js'
 
-// export function createShortenerRouter (ShortenerModel) {
-export function createShortenerRouter () {
+export function createShortenerRouter (ShortenerModel) {
   const shortenerRouter = Router()
-  // const shortenerController = new ShortenerController(ShortenerModel)
-  const shortenerController = new ShortenerController()
+  const shortenerController = new ShortenerController(ShortenerModel)
 
   shortenerRouter.get(BASE_ROUTES.ALL, shortenerController.getLinks)
   shortenerRouter.get(BASE_ROUTES.ALIASES, shortenerController.getAliases)
