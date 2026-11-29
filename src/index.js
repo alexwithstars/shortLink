@@ -24,7 +24,6 @@ app.get(BASE_ROUTES.PING, (_req, res) => {
   res.send('pong')
 })
 
-console.log(process.cwd())
 // --- View routes
 app.use(BASE_ROUTES.APP, express.static(path.join(process.cwd(), 'src/view')))
 
