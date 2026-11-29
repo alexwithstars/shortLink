@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shorty</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Botón discreto en la esquina superior derecha para el token -->
+  <button id="token-trigger" class="token-btn" title="Configurar token de acceso" aria-label="Configurar token">
+    <span id="token-indicator" class="status-dot"></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+    </svg>
+  </button>
+
+  <main class="container">
+    <header class="header">
+      <h1>Shorty</h1>
+      <p id="auth-hint" class="hint hidden">
+        Modo solo lectura. <button type="button" id="hint-open-token" class="link-btn">Ingresa un token</button> para crear, editar o eliminar enlaces.
+      </p>
+    </header>
+
+    <!-- Formulario para crear / editar -->
+    <section id="editor-section" class="card">
+      <form id="link-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="alias-input">Alias</label>
+            <div class="prefix-input">
+              <span class="prefix">/</span>
+              <input type="text" id="alias-input" name="alias" placeholder="mi-link" autocomplete="off" required />
+            </div>
+          </div>
+
+          <div class="field field-grow">
+            <label for="url-input">URL de destino</label>
+            <input type="url" id="url-input" name="url" placeholder="https://ejemplo.com/ruta" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Acortar</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancelar</button>
+          </div>
+        </div>
+        <div id="form-errors" class="error-box hidden"></div>
+      </form>
+    </section>
+
+    <!-- Listado de links -->
+    <section class="list-section">
+      <div class="list-header">
+        <h2>Enlaces activos</h2>
+        <span id="links-count" class="badge">0</span>
+      </div>
+      <div id="links-list" class="links-list">
+        <p class="empty-state">Cargando enlaces...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal minimalista para configurar el token -->
+  <dialog id="token-modal" class="modal">
+    <form id="token-form" method="dialog" class="modal-content">
+      <div class="modal-header">
+        <h3>Token de administrador</h3>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Opcional para navegar, necesario para crear, editar o borrar enlaces. Se guarda localmente en tu navegador.
+      </p>
+      <div class="field">
+        <label for="token-input">Token</label>
+        <input type="password" id="token-input" placeholder="Ingresa tu token..." autocomplete="off" />
+      </div>
+      <p id="token-feedback" class="feedback-text hidden"></p>
+      <div class="modal-actions">
+        <button type="button" id="clear-token-btn" class="btn btn-danger-ghost hidden">Eliminar token</button>
+        <div class="spacer"></div>
+        <button type="button" id="cancel-token-btn" class="btn btn-ghost">Cerrar</button>
+        <button type="submit" id="save-token-btn" class="btn btn-primary">Verificar y guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

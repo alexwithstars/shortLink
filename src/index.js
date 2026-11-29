@@ -4,6 +4,7 @@ import { createShortenerRouter } from './routes/shortener.js'
 import { BASE_ROUTES, PRODUCTION, PORT, DEBUG_MODE, MODELS_MAP } from './utils/consts.js'
 import { trackRequests } from './middlewares/development.js'
 import { BAD_REQUEST } from './utils/reponse.js'
+import path from 'node:path'
 
 // --- Setup process
 console.log('Starting server...')
@@ -23,11 +24,9 @@ app.get(BASE_ROUTES.PING, (_req, res) => {
   res.send('pong')
 })
 
+console.log(process.cwd())
 // --- View routes
-app.get(BASE_ROUTES.APP, (_req, res) => {
-  // TODO: Serve the index.html file from the client build directory
-  res.status(200).send('App route working')
-})
+app.use(BASE_ROUTES.APP, express.static(path.join(process.cwd(), 'src/view')))
 
 app.get('/', (_req, res) => {
   res.status(302).redirect(BASE_ROUTES.APP)
