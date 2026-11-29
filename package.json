@@ -4,13 +4,10 @@
   "description": "Practica de URL Shortener con conocimientos de telecomunicaciones aplicados",
   "type": "module",
   "scripts": {
-    "start": "node dist/src/index.js",
-    "build": "pnpm run build && echo done",
-    "preview": "pnpm run build && pnpm run start",
+    "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "standard --fix",
-    "clear": "node src/clean.ts"
+    "lint": "standard --fix"
   },
   "author": "Alexwithstars",
   "license": "ISC",
