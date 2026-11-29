@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import express from 'express'
 import { createShortenerRouter } from './routes/shortener.js'
-import { BASE_ROUTES, PRODUCTION, PORT, DEBUG_MODE, MODELS_MAP } from './utils/consts.js'
+import { BASE_ROUTES, PRODUCTION, PORT, DEBUG_MODE, MODEL } from './utils/consts.js'
 import { trackRequests } from './middlewares/development.js'
 import { BAD_REQUEST } from './utils/reponse.js'
 import path from 'node:path'
@@ -32,15 +32,19 @@ app.get('/', (_req, res) => {
 })
 
 // --- API routes
-if (!process.env.MODEL) {
+if (!MODEL) {
   console.error('MODEL environment variable is not set')
   process.exit(1)
 }
-if (!Object.keys(MODELS_MAP).includes(process.env.MODEL)) {
-  console.error(`MODEL environment variable is set to an invalid value: ${process.env.MODEL}`)
+
+let ShortenerModel
+try {
+  ShortenerModel = (await import(`./models/${MODEL}/shortener.js`)).ShortenerModel
+} catch (err) {
+  console.error(`Failed to load model: ${MODEL}`)
+  console.error(err)
   process.exit(1)
 }
-const { ShortenerModel } = await import(MODELS_MAP[process.env.MODEL])
 app.use('/', createShortenerRouter(new ShortenerModel()))
 
 app.use((_req, res) => {

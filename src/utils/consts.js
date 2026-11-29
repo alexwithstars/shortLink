@@ -36,10 +36,5 @@ export const FIREBASE_CONFIG = {
   databaseURL: FIREBASE_DATABASE_URL
 }
 
-export const MODELS_MAP = {
-  firebase: './models/firebase/shortener.js',
-  mongodb: './models/mongodb/shortener.js'
-}
-
 export const PRODUCTION = NODE_ENV === 'production'
 export const DEBUG_MODE = DEBUG === 'y' || DEBUG === 'true' || DEBUG === '1'
