@@ -1,0 +1,9 @@
+{
+  "links": {
+    "id-de-ejemplo": {
+      "alias": "ejemplo",
+      "url": "https://example.com",
+      "clicks": 0
+    }
+  }
+}
